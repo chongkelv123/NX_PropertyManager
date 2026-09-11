@@ -17,6 +17,7 @@ namespace PropertiesManager.Model
         private UFSession uf;
         private UI ui;
         private Part workPart;
+        public Part WorkPart => workPart;
 
         public const string CATEGORY_TITLE = "TITLEBLOCK";
         public const string CATEGORY_TOOL = "Tool";

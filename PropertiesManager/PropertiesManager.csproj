@@ -68,12 +68,13 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Constants\AttributeNames.cs" />
     <Compile Include="Constants\Const.cs" />
     <Compile Include="Constants\ToolingStructureType.cs" />
     <Compile Include="Constants\UsageTrackingConstants.cs" />
     <Compile Include="Control\Controller.cs" />
     <Compile Include="Main\MyProgram.cs" />
-    <Compile Include="Model\ApiUsageRecord.cs" />
+    <Compile Include="Model\PropertiesUsageRecord.cs" />
     <Compile Include="Model\Assembly.cs" />
     <Compile Include="Model\Designer.cs" />
     <Compile Include="Model\TitleBlockInfoModel.cs" />
@@ -96,6 +97,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resource1.resx</DependentUpon>
     </Compile>
+    <Compile Include="Services\AttributeManagerService.cs" />
     <Compile Include="Services\CodeGeneratorService.cs" />
     <Compile Include="Services\CodeGeneratorServiceBuilder.cs" />
     <Compile Include="Services\CsvUsageTrackingService.cs" />

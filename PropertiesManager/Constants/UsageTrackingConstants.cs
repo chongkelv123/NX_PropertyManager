@@ -1,31 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System;
 using System.IO;
 
 namespace PropertiesManager.Constants
 {
-    public class UsageTrackingConstants
+    public static class UsageTrackingConstants
     {
-        // Network share path
+        public const string API_NAME = "PropertiesManager";
+
+        // Manual (pre-automation) time to fill in one part's properties by hand in NX's attribute
+        // editor. The auto-side time is NOT a fixed constant — it is measured live per run via
+        // Stopwatch (ActualDurationSeconds on PropertiesUsageRecord). Apply and StdApply set
+        // different attribute sets, so each gets its own manual-time baseline.
+        public const double MANUAL_TIME_APPLY_SECONDS = 1200.0;
+        public const double MANUAL_TIME_STDAPPLY_SECONDS = 600.0;
+
         public const string BASE_PATH = @"\\SPL-SMB\DE\Common\SGA\3DA setup folder\logs\usage_logs";
-
-        // Fallback local path if network unavailable
-        public static readonly string FALLBACK_PATH = Path.Combine(@"D:\NXCUSTOM\logs\usage_logs", "NXAPIUsage");
-
+        public static readonly string FALLBACK_PATH = Path.Combine(@"D:\NXCUSTOM\logs\usage_logs", API_NAME);
         public const string CSV_EXTENSION = ".csv";
 
-        public static string GetMonthlyFolder()
-        {            
-            return DateTime.Now.ToString("yyyy-MM");
-        }
-
-        public static string GetCsvFileName(string apiName)
-        {
-            return $"{GetMonthlyFolder()}-{apiName}{CSV_EXTENSION}";
-        }
-
+        public static string GetMonthlyFolder() => DateTime.Now.ToString("yyyy-MM");
+        public static string GetCsvFileName(string apiName) => $"{GetMonthlyFolder()}-{apiName}{CSV_EXTENSION}";
     }
 }
