@@ -26,7 +26,7 @@ namespace PropertiesManager.View
         private Controller control;
         bool showDebugMessage = false; // Set to true to show debug messages
         bool debugMode = false;
-        public string TextPath { get => txtPath.Text.Trim() + "\\"; set => txtPath.Text = value; }
+        public string TextPath { get { var t = txtPath.Text.Trim(); return string.IsNullOrEmpty(t) ? string.Empty : t + "\\"; } set => txtPath.Text = value; }
         public string TextModel { get => txtModel.Text.Trim(); set => txtModel.Text = value; }
         public string TextPart { get => txtPart.Text.Trim(); set => txtPart.Text = value; }
         public string TextCodePrefix { get => txtCodePrefix.Text.Trim(); set => txtCodePrefix.Text = value; }
@@ -260,7 +260,8 @@ namespace PropertiesManager.View
         {
             CheckInputAndEnableApply();
 
-            if (cboPartType.SelectedItem is not string selectedPartType)
+            string selectedPartType = TextPartType;
+            if (string.IsNullOrEmpty(selectedPartType))
                 return;
 
             var config = _partTypeService.GetConfig(selectedPartType);
@@ -501,7 +502,7 @@ namespace PropertiesManager.View
             btnApply.Enabled = validationResult.IsValid;
 
             var refreshValidationResult = _validator.ValidateForRefresh(validationData);
-            btnDwgCodeRefresh.Enabled = refreshValidationResult.IsValid;
+            btnDwgCodeRefresh.Enabled = refreshValidationResult.IsValid && IsCurrentSelectionValid();
 
             if (showDebugMessage && !validationResult.IsValid)
             {
@@ -518,7 +519,7 @@ namespace PropertiesManager.View
 
         private void btnDwgCodeRefresh_Click(object sender, EventArgs e)
         {
-            if (int.TryParse(TextStaNo, out int stationNumber) && IsCurrentSelectionValid())
+            if (int.TryParse(TextStaNo, out int stationNumber))
                 TextDwgCode = GetDrawingCodeForCurrentSelection(stationNumber);
         }
 
